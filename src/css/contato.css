@@ -1,0 +1,47 @@
+.reservas {
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(rgb(13 59 13 / .92), rgb(13 59 13 / .92)),
+    url('../assets/backgrounds/contato.jpg') center / cover fixed;
+}
+
+.claro {
+  color: #fff;
+}
+
+.sub {
+  margin-bottom: 2rem;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: var(--sombra);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.botao:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.whats {
+  background: #25d366;
+  color: #fff;
+}
+
+.tel {
+  background: #fff;
+  color: var(--verde-escuro);
+}

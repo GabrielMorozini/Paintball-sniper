@@ -1,0 +1,170 @@
+.lead {
+  max-width: 720px;
+  margin: -1rem auto 3.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  opacity: .85;
+}
+
+.subtitulo {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--titulo);
+}
+.subtitulo::after {
+  content: ''; flex: 1; height: 2px; background: var(--superficie);
+}
+
+/* ---------- Linha do tempo ---------- */
+.linha {
+  position: relative;
+  display: grid; gap: 1.75rem;
+  padding-left: 2rem;
+  margin-bottom: 4.5rem;
+  list-style: none;
+}
+.linha::before {
+  content: '';
+  position: absolute; top: .5rem; bottom: .5rem; left: .55rem;
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(var(--verde), var(--vermelho));
+}
+
+.etapa {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: var(--claro);
+  border: 1px solid var(--superficie);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  list-style: none;
+}
+.etapa::marker {
+  content: '';
+}
+.etapa::before {
+  content: '';
+  position: absolute; top: 1.5rem; left: calc(-1.45rem - 6px);
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--vermelho);
+  border: 3px solid var(--fundo);
+}
+
+.marca {
+  display: inline-block;
+  margin-bottom: .6rem;
+  padding: .2rem .8rem;
+  border-radius: 999px;
+  background: var(--verde); color: #fff;
+  font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+}
+.etapa h4 {
+  margin-bottom: .4rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  color: var(--titulo);
+}
+
+@media (min-width: 860px) {
+  .linha { padding-left: 0; }
+  .linha::before { left: 50%; transform: translateX(-50%); }
+  .etapa { width: calc(50% - 2rem); }
+  .etapa:nth-child(even) { margin-left: auto; }
+  .etapa::before { left: auto; right: calc(-2rem - 8px); }
+  .etapa:nth-child(even)::before { right: auto; left: calc(-2rem - 8px); }
+}
+
+/* ---------- Números ---------- */
+.numeros {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 2.5rem;
+}
+.numero {
+  padding: 1.5rem;
+  border-radius: 16px;
+  text-align: center; color: #fff;
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+  box-shadow: var(--sombra);
+}
+.numero strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2.6rem; line-height: 1.1;
+}
+.numero span { font-size: .95rem; opacity: .92; }
+
+.texto-esporte {
+  columns: 2 320px; column-gap: 2.5rem;
+  margin-bottom: 4.5rem;
+}
+.texto-esporte p { margin-bottom: 1rem; break-inside: avoid; }
+
+/* ---------- Regras ---------- */
+.regras {
+  counter-reset: regra;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-bottom: 4.5rem;
+}
+.regras li {
+  counter-increment: regra;
+  display: flex; align-items: flex-start; gap: .9rem;
+  padding: 1rem 1.1rem;
+  background: var(--claro);
+  border: 1px solid var(--superficie);
+  border-left: 4px solid var(--vermelho);
+  border-radius: 12px;
+}
+.regras li::before {
+  content: counter(regra);
+  flex: none;
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--vermelho); color: #fff;
+  font-weight: 700; font-size: .9rem;
+}
+
+/* ---------- Chamada final ---------- */
+.chamada {
+  display: grid; grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--verde-escuro), #06200a);
+  box-shadow: var(--sombra);
+}
+.chamada img {
+  width: 100%; height: 100%; min-height: 260px;
+  object-fit: cover;
+}
+.chamada-texto {
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.chamada h3 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+.chamada a {
+  align-self: flex-start;
+  padding: .9rem 1.6rem;
+  border-radius: 999px;
+  background: var(--vermelho); color: #fff;
+  font-weight: 700;
+  transition: transform .25s ease, background .25s ease;
+}
+.chamada a:hover { background: #e03a35; transform: translateY(-3px); }
+.chamada a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .chamada { grid-template-columns: 1fr; }
+  .chamada img { min-height: 200px; max-height: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamada a, .chamada a:hover { transition: none; transform: none; }
+}

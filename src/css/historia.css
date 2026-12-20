@@ -1,0 +1,17 @@
+.esqueleto {
+  max-width: 1100px;
+  min-height: 70vh;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--claro) 25%, var(--superficie) 50%, var(--claro) 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.4s linear infinite;
+}
+
+@keyframes brilho {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .esqueleto { animation: none; }
+}

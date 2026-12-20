@@ -1,0 +1,55 @@
+.top-navbar {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--navbar-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem;
+  background: var(--verde-escuro);
+  box-shadow: 0 2px 12px rgb(0 0 0 / .35);
+}
+.home img { width: 30px; }
+ul { display: flex; gap: 2rem; }
+ul a {
+  color: #fff; font-weight: 600; padding: .4rem 0; position: relative;
+}
+ul a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: #fff; transition: width .3s ease;
+}
+ul a:hover::after, ul a.ativo::after { width: 100%; }
+
+.acoes { display: flex; align-items: center; gap: .5rem; }
+
+.tema {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  background: none; border: 0; border-radius: 50%;
+  cursor: pointer; transition: background .25s ease, transform .25s ease;
+}
+.tema:hover { background: rgb(255 255 255 / .15); transform: rotate(15deg); }
+.tema:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tema svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.hamburguer { display: none; background: none; border: 0; cursor: pointer; padding: .5rem; }
+.hamburguer span { display: block; width: 24px; height: 2px; margin: 5px 0; background: #fff; }
+
+@media (max-width: 1200px) {
+  ul { gap: 1.5rem; }
+}
+
+@media (max-width: 1000px) {
+  .hamburguer { display: block; }
+  ul {
+    position: absolute; top: var(--navbar-h); left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--verde-escuro);
+    max-height: 0; overflow: hidden; transition: max-height .4s ease;
+  }
+  ul.aberto { max-height: 560px; }
+  ul a { display: block; padding: 1rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tema, .tema:hover { transition: none; transform: none; }
+}

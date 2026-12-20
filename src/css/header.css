@@ -1,0 +1,113 @@
+.cabecalho {
+    position: relative;
+    min-height: 70vh;
+    min-height: 70svh;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+    padding: 2rem 3rem;
+    color: #fff;
+    background:
+        linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / .55)),
+        url('../assets/background/header.png') center / cover no-repeat;
+}
+
+.slogan {
+    grid-column: 2;
+    justify-self: end;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+    text-shadow: 0 3px 10px #000;
+    text-wrap: balance;
+    animation: entrar 1s ease both;
+}
+
+.logo {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    width: clamp(120px, 15vw, 190px);
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / .6));
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+.contato {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-style: normal;
+}
+
+.contato a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 44px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    transition: transform .25s ease;
+}
+
+@media (hover: hover) {
+    .contato a:hover {
+        transform: translateX(-6px);
+    }
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes flutuar {
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 700px) {
+    .cabecalho {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        row-gap: 1.5rem;
+        padding: 1.5rem;
+        text-align: center;
+    }
+
+    .slogan {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .logo {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: center;
+        align-self: center;
+        width: clamp(120px, 38vw, 160px);
+    }
+
+    .contato {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: center;
+        align-self: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .slogan,
+    .logo {
+        animation: none;
+    }
+}

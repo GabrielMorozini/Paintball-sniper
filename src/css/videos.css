@@ -1,0 +1,24 @@
+.videos { background: var(--claro); }
+
+.vazio { text-align: center; opacity: .7; }
+
+.destaque {
+  max-width: 900px;
+  margin: 0 auto 3.5rem;
+}
+
+.sub-titulo {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  color: var(--titulo);
+}
+.sub-titulo::after {
+  content: ''; flex: 1; height: 2px; background: var(--superficie);
+}
+
+.grade-videos {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
